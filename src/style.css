@@ -202,11 +202,10 @@ footer { padding: 24px var(--gut); background: var(--navy); color: #b9bccd; font
 .quick-order { background: #a53c2e; }.quick-contacts { background: #244c43; }.quick-rules { background: #343c79; }.quick-pocs { background: #b07a26; }.quick-doctor { background: #315c70; }.quick-wevolve { background: #59476f; }
 .quick-index { font-size: 9px; font-weight: 600; letter-spacing: .15em; opacity: .7; }
 .quick-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-top: 28px; border: 1px solid #ffffff65; border-radius: 50%; }
-.quick-icon .icon { width: 21px; height: 21px; }
+.quick-icon .icon { width: 21px; height: 21px; }.quick-wevolve-logo { border: 0; border-radius: 0; overflow: hidden; }.quick-wevolve-logo img { width: 100%; height: 100%; object-fit: contain; }
 .quick-card h2 { margin-top: 18px; font-size: clamp(25px, 2.5vw, 36px); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
 .quick-card p { max-width: 220px; margin-top: 12px; padding-bottom: 38px; color: #ffffffc7; font-size: 12px; line-height: 1.5; }
-.quick-arrow { position: absolute; right: 18px; bottom: 18px; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid #ffffff70; border-radius: 50%; }
-.quick-arrow .icon { width: 18px; height: 18px; }
+
 .home-community { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: clamp(42px, 6vw, 84px) var(--gut); color: #f7f4ec; background: #171b30; }
 .community-copy h2 { margin-top: 24px; font-size: clamp(44px, 6vw, 78px); line-height: .98; letter-spacing: -.065em; }
 .community-copy > p { max-width: 420px; margin-top: 20px; color: #b8bdcf; font-size: 14px; line-height: 1.7; }
@@ -222,7 +221,7 @@ footer { display: block; padding: 24px var(--gut); background: var(--navy); colo
 .footer-org { margin-top: 12px; font-size: 10px; letter-spacing: .14em; }.footer-credit-label { display: block; }
 
 /* Home additions */
-.room-order-button { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 11px 15px; border: 1px solid #d8b66f; color: #79551b; font-size: 12px; font-weight: 600; }
+.room-order-button { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 11px 15px; border: 1px solid #d8b66f; color: #79551b; background: #fbfaf6; font-size: 12px; font-weight: 600; }
 .room-order-button .icon { width: 16px; height: 16px; }
 .digicampus-download { padding: 18px 0; border-bottom: 1px solid #ffffff35; display: grid; gap: 8px; }
 .digicampus-download small { color: #d6a94c; font-size: 9px; font-weight: 600; letter-spacing: .16em; }

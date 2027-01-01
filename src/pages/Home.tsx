@@ -52,20 +52,21 @@ export function Home({ content, now, go, loading, error, retry }: { content: Con
             {day ? <DishList dishes={day[meal]} /> : loading ? <p className="big-note">Loading the latest menu…</p> : error ? <div className="home-menu-error"><p className="big-note">Menu temporarily unavailable.</p><button className="retry-button" onClick={retry}>Try again</button></div> : <p className="big-note">Menu for {formatDate(s.date)} hasn't been added yet.</p>}
             {day && s.menu!.always[meal].length > 0 && <p className="always">Always available · {s.menu!.always[meal].join(" · ")}</p>}
             <Link to="/menu" go={go} className="text-link">Explore the full menu <Icon name="arrow" /></Link>
-            <a className="room-order-button" href={`https://mail.google.com/mail/?view=cm&fs=1&to=hnm%40mdi.ac.in&su=${encodeURIComponent("Request to take mess food to room")}&body=${encodeURIComponent("Hello HnM Team,\n\nI would like to request permission to take my mess food to my room.\n\nReason: [Please enter your reason]\nRoll Number: [Enter your roll number]\nRoom Number: [Enter your room number]\n\nThank you.")}`} target="_blank" rel="noopener noreferrer">Take mess food to room <Icon name="arrow" /></a>
+
           </div>
         </div>
+        <a className="room-order-button" href={`mailto:hnm@mdi.ac.in?subject=${encodeURIComponent("Request to take mess food to room")}&body=${encodeURIComponent("Hello HnM Team,\n\nI would like to request permission to take my mess food to my room.\n\nReason: [Please enter your reason]\nRoll Number: [Enter your roll number]\nRoom Number: [Enter your room number]\n\nThank you.")}`}>Take mess food to room <Icon name="arrow" /></a>
       </section>
 
       <section className="quick-section">
         <div className="section-overline">THE CAMPUS DIRECTORY</div>
         <div className="quick-grid">
-          <Link to="/order" go={go} className="quick-card quick-order"><span className="quick-index">01 / FOOD</span><span className="quick-icon"><Icon name="order" /></span><h2>Order<br />on call</h2><p>Mom's Cube, Sharma Ji, Nescafe & more.</p><span className="quick-arrow"><Icon name="arrow" /></span></Link>
-          <Link to="/contacts" go={go} className="quick-card quick-contacts"><span className="quick-index">02 / PEOPLE</span><span className="quick-icon"><Icon name="phone" /></span><h2>Important<br />contacts</h2><p>Numbers you need, right when you need them.</p><span className="quick-arrow"><Icon name="arrow" /></span></Link>
-          <Link to="/rules" go={go} className="quick-card quick-rules"><span className="quick-index">03 / KNOW-HOW</span><span className="quick-icon"><Icon name="rules" /></span><h2>Hostel<br />rules</h2><p>Know the guidelines. Avoid the guesswork.</p><span className="quick-arrow"><Icon name="arrow" /></span></Link>
-          <Link to="/pocs" go={go} className="quick-card quick-pocs"><span className="quick-index">04 / SUPPORT</span><span className="quick-icon"><Icon name="people" /></span><h2>Hostel<br />POCs</h2><p>Find your point of contact by name or section.</p><span className="quick-arrow"><Icon name="arrow" /></span></Link>
-          <Link to="/doctor" go={go} className="quick-card quick-doctor"><span className="quick-index">05 / HEALTH</span><span className="quick-icon"><Icon name="doctor" /></span><h2>Doctor &<br />emergency</h2><p>Doctor, nurse and ambulance contact details.</p><span className="quick-arrow"><Icon name="arrow" /></span></Link>
-          <Link to="/wevolve" go={go} className="quick-card quick-wevolve"><span className="quick-index">06 / WELLBEING</span><span className="quick-icon"><Icon name="wevolve" /></span><h2>WEvolve</h2><p>Reach the MDI counselling cell and its members.</p><span className="quick-arrow"><Icon name="arrow" /></span></Link>
+          <Link to="/order" go={go} className="quick-card quick-order"><span className="quick-index">01 / FOOD</span><span className="quick-icon"><Icon name="order" /></span><h2>Order<br />on call</h2><p>Mom's Cube, Sharma Ji, Nescafe & more.</p></Link>
+          <Link to="/contacts" go={go} className="quick-card quick-contacts"><span className="quick-index">02 / PEOPLE</span><span className="quick-icon"><Icon name="phone" /></span><h2>Important<br />contacts</h2><p>Numbers you need, right when you need them.</p></Link>
+          <Link to="/rules" go={go} className="quick-card quick-rules"><span className="quick-index">03 / KNOW-HOW</span><span className="quick-icon"><Icon name="rules" /></span><h2>Hostel<br />rules</h2><p>Know the guidelines. Avoid the guesswork.</p></Link>
+          <Link to="/pocs" go={go} className="quick-card quick-pocs"><span className="quick-index">04 / SUPPORT</span><span className="quick-icon"><Icon name="people" /></span><h2>Hostel<br />POCs</h2><p>Find your point of contact by name or section.</p></Link>
+          <Link to="/doctor" go={go} className="quick-card quick-doctor"><span className="quick-index">05 / HEALTH</span><span className="quick-icon"><Icon name="doctor" /></span><h2>Doctor &<br />emergency</h2><p>Doctor, nurse and ambulance contact details.</p></Link>
+          <Link to="/wevolve" go={go} className="quick-card quick-wevolve"><span className="quick-index">06 / WELLBEING</span><span className="quick-icon quick-wevolve-logo"><img src="/wevolve-logo.png" alt="" /></span><h2>WEvolve</h2><p>Reach the MDI counselling cell and its members.</p></Link>
         </div>
       </section>
 
@@ -80,7 +81,6 @@ export function Home({ content, now, go, loading, error, retry }: { content: Con
 
       <section className="impact-strip"><div><span className="section-overline">YOU SPOKE. WE'RE WORKING.</span><p>{content.issuesResolved === null ? "Issue tracker will be connected here" : "Issues resolved by the HnM team"}</p></div><strong className="impact-number">{content.issuesResolved === null ? "—" : content.issuesResolved.toLocaleString("en-IN")}<sup>{content.issuesResolved === null ? "" : "+"}</sup></strong><span className="impact-caption">AND COUNTING</span></section>
       <section className="home-order-preview band red"><h2><Link to="/order" go={go}>Order on call <Icon name="arrow" /></Link></h2><ShopRows content={content} now={now} /></section>
-      <section className="mess-timings"><div className="section-overline">MESS TIMINGS</div><div className="mess-timing-grid">{MEALS.map((m) => <div key={m}><span>{cap(m)}</span><strong>{formatTime(content.mealTimes[m].start)} – {formatTime(content.mealTimes[m].end)}</strong></div>)}</div></section>
       <Install />
       <footer><div className="footer-credit"><span className="footer-credit-label">Developed by</span><div><a href="https://www.linkedin.com/in/chakrabortygaurav13/" target="_blank" rel="noopener noreferrer">Gaurav Chakraborty</a><span> & </span><a href="https://www.linkedin.com/in/shvmsachdeva/" target="_blank" rel="noopener noreferrer">Shivam Sachdeva</a></div></div><div className="footer-org">HOSTEL & MESS COMMITTEE · MDI GURGAON</div></footer>
     </>

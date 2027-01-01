@@ -5,14 +5,25 @@ import type { Content, Rows } from "./lib/types";
 
 // Versioned separately so a previously stored bundled/historical menu is never
 // mistaken for a successfully fetched live Google Sheets copy.
-const STORE = "hnm-content-v3-live";
+// Bump the cache key so clients discard previously cached incorrect/midnight meal timings.
+const STORE = "hnm-content-v4-live";
+const DEFAULT_MEAL_TIMES: Content["mealTimes"] = {
+  breakfast: { start: 8 * 60, end: 10 * 60 + 30 },
+  lunch: { start: 13 * 60, end: 14 * 60 + 30 },
+  snacks: { start: 17 * 60, end: 18 * 60 },
+  dinner: { start: 20 * 60, end: 21 * 60 + 30 },
+};
 const EMPTY: Content = {
   menus: [], shops: [], contacts: [], rules: [], pocs: [], issuesResolved: null, doctors: [], wevolve: [],
-  mealTimes: {
-    breakfast: { start: 480, end: 630 }, lunch: { start: 780, end: 870 },
-    snacks: { start: 1020, end: 1080 }, dinner: { start: 1200, end: 1290 },
-  },
+  mealTimes: DEFAULT_MEAL_TIMES,
 };
+function validMealTimes(value: unknown): value is Content["mealTimes"] {
+  if (!value || typeof value !== "object") return false;
+  return (["breakfast", "lunch", "snacks", "dinner"] as const).every((meal) => {
+    const hours = (value as Content["mealTimes"])[meal];
+    return !!hours && Number.isFinite(hours.start) && Number.isFinite(hours.end) && hours.start >= 0 && hours.start < 1440 && hours.end > hours.start && hours.end <= 2880;
+  });
+}
 interface SavedContent { content: Partial<Content>; updatedAt: number | null }
 function saved(): SavedContent | null {
   try {
@@ -38,7 +49,7 @@ export interface ContentState {
 /** Live Google Sheets are the source of truth; only previously fetched live data is cached. */
 export function useContent(): ContentState {
   const [initial] = useState(() => saved());
-  const [content, setContent] = useState<Content>(() => ({ ...EMPTY, ...(initial?.content ?? {}) }));
+  const [content, setContent] = useState<Content>(() => ({ ...EMPTY, ...(initial?.content ?? {}), mealTimes: validMealTimes(initial?.content.mealTimes) ? initial.content.mealTimes : DEFAULT_MEAL_TIMES }));
   const [loading, setLoading] = useState(true);
   const [stale, setStale] = useState(() => Boolean(initial?.content.menus?.length));
   const [error, setError] = useState(false);
@@ -82,7 +93,7 @@ export function useContent(): ContentState {
       const hasLiveMenu = Array.isArray(fresh.menus) ? fresh.menus.length > 0 : contentRef.current.menus.length > 0;
       const timestamp = fresh.menus ? Date.now() : updatedAtRef.current;
       setContent((current) => {
-        const updated = { ...current, ...fresh };
+        const updated = { ...current, ...fresh, mealTimes: validMealTimes(fresh.mealTimes) ? fresh.mealTimes : current.mealTimes };
         contentRef.current = updated;
         if (Object.keys(fresh).length && timestamp !== null) {
           try { localStorage.setItem(STORE, JSON.stringify({ content: updated, updatedAt: timestamp })); } catch { /* storage unavailable */ }

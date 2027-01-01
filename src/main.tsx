@@ -12,7 +12,7 @@ import { FeedbackPage, POCsPage, SuggestionsPage } from "./pages/Community";
 import { Icon, type IconName } from "./ui";
 
 const NAV: [string, string, IconName][] = [
-  ["/", "Home", "home"], ["/menu", "Menu", "menu"], ["/order", "Order", "order"], ["/contacts", "Contacts", "phone"], ["/rules", "Rules", "rules"], ["/pocs", "POCs", "people"],
+  ["/", "Home", "home"], ["/menu", "Menu", "menu"], ["/order", "Order", "order"], ["/contacts", "Contacts", "phone"], ["/pocs", "POCs", "people"],
 ];
 const ROUTES = new Set([...NAV.map(([p]) => p), "/doctor", "/wevolve", "/suggestions", "/feedback"]);
 const LABELS: Record<string, string> = { "/suggestions": "Menu suggestions", "/feedback": "Daily mess feedback" };
