@@ -205,7 +205,7 @@ footer { padding: 24px var(--gut); background: var(--navy); color: #b9bccd; font
 .quick-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-top: 28px; border: 1px solid #ffffff65; border-radius: 50%; }
 .quick-icon .icon { width: 21px; height: 21px; }.quick-wevolve-logo { border: 0; border-radius: 0; overflow: hidden; }.quick-wevolve-logo img { width: 100%; height: 100%; object-fit: contain; }
 .quick-card h2 { margin-top: 18px; font-size: clamp(25px, 2.5vw, 36px); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
-.quick-doctor h2 { font-size: clamp(20px, 5vw, 27px); max-width: 100%; overflow-wrap: anywhere;}
+.quick-doctor h2 { font-size: clamp(17px, 4.5vw, 27px); white-space: nowrap; letter-spacing: -0.04em; max-width: none;}
 .quick-card p { max-width: 220px; margin-top: 12px; padding-bottom: 0; color: #ffffffc7; font-size: 12px; line-height: 1.5; }
 
 .home-community { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: clamp(42px, 6vw, 84px) var(--gut); color: #f7f4ec; background: #171b30; }
