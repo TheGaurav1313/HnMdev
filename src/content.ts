@@ -9,9 +9,11 @@ const STORE = "hnm-content-v3-live";
 const EMPTY: Content = {
   menus: [], shops: [], contacts: [], rules: [], pocs: [], issuesResolved: null,
   mealTimes: {
-    breakfast: { start: 0, end: 0 }, lunch: { start: 0, end: 0 },
-    snacks: { start: 0, end: 0 }, dinner: { start: 0, end: 0 },
-  },
+  breakfast: { start: 480, end: 600 },
+  lunch: { start: 780, end: 870 },
+  snacks: { start: 1020, end: 1080 },
+  dinner: { start: 1200, end: 1290 },
+},
 };
 interface SavedContent { content: Partial<Content>; updatedAt: number | null }
 function saved(): SavedContent | null {
