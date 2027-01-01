@@ -125,19 +125,18 @@ export function DoctorPage({ content }: { content: Content }) {
 export function WevolvePage({ content }: { content: Content }) {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
-  const people = content.wevolve.filter((p) => `${p.name} ${p.designation} ${p.section}`.toLowerCase().includes(q));
-  const sections = [...new Set(people.map((p) => p.section).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  const card = (p: Content["wevolve"][number]) => <article className="poc-card" key={`${p.name}-${p.section}`}>
-    <span className="poc-monogram wevolve-monogram">{p.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</span>
-    <div className="poc-card-details"><h3>{p.name}</h3>{p.designation && <p>{p.designation}</p>}{p.section && <span className="poc-responsibility">{p.section}</span>}
-      {p.phone && <a className="poc-phone" href={telLink(p.phone)}>Call {p.phone}</a>}
-      {p.email && <a className="poc-phone" href={`mailto:${p.email}`}>{p.email}</a>}
-    </div></article>;
+  const people = [...content.wevolve]
+    .filter((p) => `${p.name} ${p.designation}`.toLowerCase().includes(q))
+    .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
   return <><PageHead title="WEvolve" tone="green"><p>MDI Gurgaon’s counselling cell.</p></PageHead><div className="page">
     <div className="wevolve-intro"><img src="/wevolve-logo.png" alt="WEvolve counselling cell logo" /><p>A space to reach out, find support and grow together.</p></div>
-    <input className="search" type="search" placeholder="Search name, designation or section" aria-label="Search WEVolve members" value={query} onChange={(e) => setQuery(e.target.value)} />
-    {sections.map((section) => { const members = people.filter((p) => p.section === section); return <section className="poc-section" key={section}><div className="poc-section-title"><h2>{section}</h2><span>{members.length} member{members.length === 1 ? "" : "s"}</span></div><div className="poc-grid">{members.map(card)}</div></section>; })}
-    {people.some((p) => !p.section) && <section className="poc-section"><div className="poc-section-title"><h2>Other members</h2></div><div className="poc-grid">{people.filter((p) => !p.section).map(card)}</div></section>}
-    {!people.length && <div className="embed-placeholder"><h2>{content.wevolve.length ? "No matching members" : "WEvolve directory coming soon"}</h2><p>{content.wevolve.length ? "Try another name or section." : "The counselling cell team list will appear here."}</p></div>}
+    <input className="search" type="search" placeholder="Search name or designation" aria-label="Search WEVolve members" value={query} onChange={(e) => setQuery(e.target.value)} />
+    {people.length > 0 && <div className="poc-grid">{people.map((p) => <article className="poc-card" key={`${p.name}-${p.email}`}>
+      <span className="poc-monogram wevolve-monogram">{p.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</span>
+      <div className="poc-card-details"><h3>{p.name}</h3>{p.designation && <p>{p.designation}</p>}
+        {p.phone && <a className="poc-phone" href={telLink(p.phone)}>Call {p.phone}</a>}
+        {p.email && <a className="poc-phone" href={`mailto:${p.email}`}>{p.email}</a>}
+      </div></article>)}</div>}
+    {!people.length && <div className="embed-placeholder"><h2>{content.wevolve.length ? "No matching members" : "WEvolve directory coming soon"}</h2><p>{content.wevolve.length ? "Try another name." : "The counselling cell team list will appear here."}</p></div>}
   </div></>;
 }

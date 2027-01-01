@@ -297,7 +297,7 @@ export function parseDoctors(rows: Rows): DoctorContact[] {
 
 export function parseWevolve(rows: Rows): WevolveMember[] {
   return table(rows, "WEVolve", "name").filter((r) => r.name).map((r) => ({
-    name: r.name, designation: r.designation ?? "", section: r.section ?? "",
+    name: r.name, designation: r.designation ?? "",
     phone: r.phone ?? "", email: r.email ?? "",
   }));
 }

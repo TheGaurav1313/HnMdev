@@ -12,9 +12,9 @@ import { FeedbackPage, POCsPage, SuggestionsPage } from "./pages/Community";
 import { Icon, type IconName } from "./ui";
 
 const NAV: [string, string, IconName][] = [
-  ["/", "Home", "home"], ["/menu", "Menu", "menu"], ["/order", "Order", "order"], ["/contacts", "Contacts", "phone"], ["/rules", "Rules", "rules"], ["/pocs", "POCs", "people"], ["/doctor", "Doctor", "doctor"], ["/wevolve", "WEvolve", "wevolve"],
+  ["/", "Home", "home"], ["/menu", "Menu", "menu"], ["/order", "Order", "order"], ["/contacts", "Contacts", "phone"], ["/rules", "Rules", "rules"], ["/pocs", "POCs", "people"],
 ];
-const ROUTES = new Set([...NAV.map(([p]) => p), "/suggestions", "/feedback"]);
+const ROUTES = new Set([...NAV.map(([p]) => p), "/doctor", "/wevolve", "/suggestions", "/feedback"]);
 const LABELS: Record<string, string> = { "/suggestions": "Menu suggestions", "/feedback": "Daily mess feedback" };
 
 function App() {
@@ -23,7 +23,7 @@ function App() {
   const [rawPath, go] = usePath();
   const clean = rawPath.replace(/\/+$/, "") || "/";
   const path = ROUTES.has(clean) ? clean : "/";
-  const label = NAV.find(([p]) => p === path)?.[1] ?? LABELS[path] ?? "HnM";
+  const label = NAV.find(([p]) => p === path)?.[1] ?? (path === "/doctor" ? "Doctor & emergency" : path === "/wevolve" ? "WEvolve" : LABELS[path] ?? "HnM");
   useEffect(() => { document.title = path === "/" ? "HnM, MDI Gurgaon" : `${label} | HnM, MDI Gurgaon`; }, [path, label]);
 
   return (
