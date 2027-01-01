@@ -1,0 +1,52 @@
+import { useState } from "react";
+import { useStoredFlag } from "../hooks";
+import { campusClock, dayOf, formatDate, formatTime, mealStatus, menuFor, shiftDate } from "../lib/time";
+import { MEALS, cap, type Content } from "../lib/types";
+import { DishList, PageHead } from "../ui";
+
+export function MenuPage({ content, now, stale }: { content: Content; now: number; stale: boolean }) {
+  const today = campusClock(now).date;
+  const [picked, setPicked] = useState<string | null>(null);
+  const [vegOnly, setVegOnly] = useStoredFlag("hnm-veg-only");
+  const week = Array.from({ length: 7 }, (_, i) => shiftDate(today, i));
+  const date = picked && week.includes(picked) ? picked : today;
+  const menu = menuFor(content.menus, date);
+  const day = menu?.days[dayOf(date)];
+  const status = mealStatus(now, content.mealTimes, content.menus);
+
+  return (
+    <>
+      <PageHead title="Mess menu" tone="amber">
+        <label className="switch"><input type="checkbox" checked={vegOnly} onChange={(e) => setVegOnly(e.target.checked)} /><span />Veg only</label>
+      </PageHead>
+      <div className="page">
+      {stale && <p className="notice">Couldn't get the latest update, so this is the last saved copy.</p>}
+      <div className="days" role="group" aria-label="Choose a day">
+        {week.map((d) => (
+          <button key={d} aria-pressed={d === date} onClick={() => setPicked(d)}>
+            <strong>{d === today ? "Today" : cap(dayOf(d)).slice(0, 3)}</strong>
+            <span>{formatDate(d, { day: "numeric", month: "short" })}</span>
+          </button>
+        ))}
+      </div>
+      {day ? (
+        <div className="meals">
+          {MEALS.map((m) => {
+            const live = status.live && status.meal === m && date === today;
+            const t = content.mealTimes[m];
+            return (
+              <section key={m} className={live ? `meal sky-${m} live` : `meal sky-${m}`}>
+                <header><h2>{cap(m)}</h2><p>{formatTime(t.start)} to {formatTime(t.end)}{live && <b>Serving now</b>}</p></header>
+                <DishList dishes={day[m]} vegOnly={vegOnly} />
+                {menu!.always[m].length > 0 && <p className="always">Always there: {menu!.always[m].join(", ")}</p>}
+              </section>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="empty"><h2>No menu for {formatDate(date)} yet</h2><p>It'll show here once the committee adds it.</p></div>
+      )}
+      </div>
+    </>
+  );
+}

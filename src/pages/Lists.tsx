@@ -1,0 +1,98 @@
+import { useState } from "react";
+import { campusClock, formatDuration, formatTime, isOpen } from "../lib/time";
+import type { Content, Shop } from "../lib/types";
+import { PageHead, PhoneActions } from "../ui";
+
+function shopStatus(shop: Shop, minutes: number): { open: boolean; text: string } {
+  if (!shop.hours) return { open: false, text: "Hours to be added" };
+  if (shop.hours === "always") return { open: true, text: "Open 24 hours, every day" };
+  const open = isOpen(shop.hours, minutes);
+  const target = open ? shop.hours.end : shop.hours.start;
+  const left = (target - minutes + 1440) % 1440 || 1440;
+  const soon = left <= 60 ? ` (in ${formatDuration(left * 60)})` : "";
+  return { open, text: `${open ? "Closes" : "Opens"} at ${formatTime(target)}${soon}` };
+}
+
+export function ShopRows({ content, now }: { content: Content; now: number }) {
+  const minutes = campusClock(now).minutes;
+  const shops = content.shops.map((shop) => ({ shop, ...shopStatus(shop, minutes) })).sort((a, b) => Number(b.open) - Number(a.open));
+  return (
+    <ul className="shops">
+      {shops.map(({ shop, open, text }) => (
+        <li key={shop.name} className={open ? "" : "closed"}>
+          <div className="row"><h3>{shop.name}</h3>{shop.hours && <span className={open ? "tag open" : "tag"}>{open ? "Open" : "Closed"}</span>}</div>
+          <p>{text}</p>
+          {shop.notes && <p>{shop.notes}</p>}
+          <PhoneActions name={shop.name} phone={shop.phone} whatsapp={shop.whatsapp} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export const OrderPage = ({ content, now }: { content: Content; now: number }) => (
+  <>
+    <PageHead title="Order on call" tone="red"><p>Call the shop and place your order.</p></PageHead>
+    <div className="page"><ShopRows content={content} now={now} /></div>
+  </>
+);
+
+export function ContactsPage({ content }: { content: Content }) {
+  const list = [...content.contacts].sort((a, b) => Number(b.pinned) - Number(a.pinned));
+  const groups = [...new Set(list.map((c) => c.group))];
+  return (
+    <>
+      <PageHead title="Important contacts" tone="green" />
+      <div className="page">
+      {list.every((c) => !c.phone && !c.whatsapp) && <p className="notice">The committee is still adding these numbers.</p>}
+      <div className="groups">
+        {groups.map((g) => (
+          <section key={g} className="group">
+            <h2>{g}</h2>
+            <ul className="people">
+              {list.filter((c) => c.group === g).map((c, i) => (
+                <li key={i}>
+                  <div><strong>{c.name || c.role}</strong>{c.name && c.role && <span>{c.role}</span>}</div>
+                  <PhoneActions name={c.name || c.role} phone={c.phone} whatsapp={c.whatsapp} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      </div>
+    </>
+  );
+}
+
+export function RulesPage({ content }: { content: Content }) {
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const written = content.rules.some((r) => r.text);
+  const rules = content.rules.filter((r) => !q || `${r.topic} ${r.text}`.toLowerCase().includes(q));
+  const topics = [...new Set(rules.map((r) => r.topic))];
+  return (
+    <>
+      <PageHead title="Hostel rules" tone="blue" />
+      <div className="page">
+      {written
+        ? <input className="search" type="search" placeholder="Search the rules" aria-label="Search the rules" value={query} onChange={(e) => setQuery(e.target.value)} />
+        : <p className="notice">The committee is still adding the rules. These are the topics planned.</p>}
+      {topics.length === 0 && <p className="notice">No rules match "{query}".</p>}
+      <div className="groups">
+        {topics.map((t) => {
+          const items = rules.filter((r) => r.topic === t);
+          const updated = items.filter((r) => r.updated).at(-1)?.updated;
+          return (
+            <section key={t} className="group">
+              <h2>{t}</h2>
+              {items.some((r) => r.text) ? <ul className="rules">{items.filter((r) => r.text).map((r, i) => <li key={i}>{r.text}</li>)}</ul> : <p className="pending">To be added</p>}
+              {updated && <p className="quiet">Updated {updated}</p>}
+            </section>
+          );
+        })}
+      </div>
+      </div>
+    </>
+  );
+}
