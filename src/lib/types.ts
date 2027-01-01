@@ -19,6 +19,8 @@ export interface Shop { name: string; hours: Hours | "always" | null; phone: str
 export interface Contact { group: string; name: string; role: string; phone: string; whatsapp: string; pinned: boolean }
 export interface Rule { topic: string; text: string; updated: string }
 export interface HostelPOC { name: string; rollNo: string; contactNo: string; hostel: string; responsibility: string }
+export interface DoctorContact { name: string; designation: string; phone: string; day: string; time: string }
+export interface WevolveMember { name: string; designation: string; section: string; phone: string; email: string }
 export type MealTimes = Record<MealKey, Hours>;
 
 export interface Content {
@@ -29,6 +31,8 @@ export interface Content {
   mealTimes: MealTimes;
   pocs: HostelPOC[];
   issuesResolved: number | null;
+  doctors: DoctorContact[];
+  wevolve: WevolveMember[];
 }
 
 export type Rows = string[][];

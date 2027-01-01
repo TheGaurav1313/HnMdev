@@ -6,13 +6,13 @@ import "./style.css";
 import { useContent } from "./content";
 import { useNow, usePath } from "./hooks";
 import { Home, Link } from "./pages/Home";
-import { ContactsPage, OrderPage, RulesPage } from "./pages/Lists";
+import { ContactsPage, OrderPage, RulesPage, DoctorPage, WevolvePage } from "./pages/Lists";
 import { MenuPage } from "./pages/MenuPage";
 import { FeedbackPage, POCsPage, SuggestionsPage } from "./pages/Community";
 import { Icon, type IconName } from "./ui";
 
 const NAV: [string, string, IconName][] = [
-  ["/", "Home", "home"], ["/menu", "Menu", "menu"], ["/order", "Order", "order"], ["/contacts", "Contacts", "phone"], ["/rules", "Rules", "rules"], ["/pocs", "POCs", "people"],
+  ["/", "Home", "home"], ["/menu", "Menu", "menu"], ["/order", "Order", "order"], ["/contacts", "Contacts", "phone"], ["/rules", "Rules", "rules"], ["/pocs", "POCs", "people"], ["/doctor", "Doctor", "doctor"], ["/wevolve", "WEvolve", "wevolve"],
 ];
 const ROUTES = new Set([...NAV.map(([p]) => p), "/suggestions", "/feedback"]);
 const LABELS: Record<string, string> = { "/suggestions": "Menu suggestions", "/feedback": "Daily mess feedback" };
@@ -39,6 +39,8 @@ function App() {
         {path === "/contacts" && <ContactsPage content={content} />}
         {path === "/rules" && <RulesPage content={content} />}
         {path === "/pocs" && <POCsPage content={content} />}
+        {path === "/doctor" && <DoctorPage content={content} />}
+        {path === "/wevolve" && <WevolvePage content={content} />}
         {path === "/suggestions" && <SuggestionsPage />}
         {path === "/feedback" && <FeedbackPage />}
       </main>

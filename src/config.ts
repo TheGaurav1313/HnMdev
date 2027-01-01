@@ -11,6 +11,8 @@ export const SHEETS = {
   mealTimes: "",
   pocs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2B3C0ccYlNo4ut2-A-V9-MS21pR3-g66QerYPBxaa2x-VFT8HP2auLf2R0HOTzjnJsg7uDNnGI_3T/pub?output=csv",         // columns: Name, Roll No, Contact No, Hostel, Responsibility
   issues: "",       // a small published CSV with a column named resolved (or count)
+  doctors: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSplBW32oyCKMb7hOKmfV8COJPUedKQc3vkPJbw68uRd-7-pUiUGbuzyia31TFeOdZbJdNc7Vx0RzIh/pub?gid=0&single=true&output=csv",
+  wevolve: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSplBW32oyCKMb7hOKmfV8COJPUedKQc3vkPJbw68uRd-7-pUiUGbuzyia31TFeOdZbJdNc7Vx0RzIh/pub?gid=447990793&single=true&output=csv",
 };
 
 export const EMBEDS = {

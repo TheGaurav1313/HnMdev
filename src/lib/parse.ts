@@ -8,7 +8,7 @@
 import {
   DAYS, MEALS, cap,
   type Contact, type DayKey, type DayMenu, type Dish, type Hours, type MealKey,
-  type MealTimes, type Menu, type Rows, type Rule, type Shop, type HostelPOC,
+  type MealTimes, type Menu, type Rows, type Rule, type Shop, type HostelPOC, type DoctorContact, type WevolveMember,
 } from "./types.ts";
 
 export function parseCSV(text: string): Rows {
@@ -285,4 +285,19 @@ export function parseIssuesResolved(rows: Rows): number {
     if (raw && Number.isFinite(n)) return Math.max(0, Math.floor(n));
   }
   throw new Error("No resolved-issues count found in the Issues sheet.");
+}
+
+
+export function parseDoctors(rows: Rows): DoctorContact[] {
+  return table(rows, "Doctor", "name").filter((r) => r.name).map((r) => ({
+    name: r.name, designation: r.designation ?? "", phone: r.phone ?? "",
+    day: r.day ?? "", time: r.time ?? "",
+  }));
+}
+
+export function parseWevolve(rows: Rows): WevolveMember[] {
+  return table(rows, "WEVolve", "name").filter((r) => r.name).map((r) => ({
+    name: r.name, designation: r.designation ?? "", section: r.section ?? "",
+    phone: r.phone ?? "", email: r.email ?? "",
+  }));
 }
