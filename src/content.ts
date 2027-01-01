@@ -40,7 +40,30 @@ export interface ContentState {
 /** Live Google Sheets are the source of truth; only previously fetched live data is cached. */
 export function useContent(): ContentState {
   const [initial] = useState(() => saved());
-  const [content, setContent] = useState<Content>(() => ({ ...EMPTY, ...(initial?.content ?? {}) }));
+  const [content, setContent] = useState<Content>(() => {
+  const cached = initial?.content ?? {};
+  const cachedTimes = cached.mealTimes;
+
+  const validTimes =
+    cachedTimes &&
+    ["breakfast", "lunch", "snacks", "dinner"].every((meal) => {
+      const time = cachedTimes[meal as keyof typeof cachedTimes];
+      return (
+        time &&
+        typeof time.start === "number" &&
+        typeof time.end === "number" &&
+        time.start < time.end &&
+        time.start >= 0 &&
+        time.end <= 1440
+      );
+    });
+
+  return {
+    ...EMPTY,
+    ...cached,
+    mealTimes: validTimes ? cachedTimes : EMPTY.mealTimes,
+  };
+});
   const [loading, setLoading] = useState(true);
   const [stale, setStale] = useState(() => Boolean(initial?.content.menus?.length));
   const [error, setError] = useState(false);
