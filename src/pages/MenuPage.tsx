@@ -48,7 +48,14 @@ export function MenuPage({
       </PageHead>
 
       <div className="page"
-        onTouchStart={(e) => { const t = e.touches[0]; touchStart.current = { x: t.clientX, y: t.clientY }; }}
+        onTouchStart={(e) => {
+          if ((e.target as HTMLElement).closest(".days")) {
+            touchStart.current = null;
+            return;
+          }
+          const t = e.touches[0];
+          touchStart.current = { x: t.clientX, y: t.clientY };
+        }}
         onTouchEnd={(e) => {
           if (!touchStart.current) return;
           const dx = e.changedTouches[0].clientX - touchStart.current.x;
