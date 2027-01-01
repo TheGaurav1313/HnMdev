@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useStoredFlag } from "../hooks";
 import { campusClock, dayOf, formatDate, formatTime, mealStatus, menuFor, shiftDate } from "../lib/time";

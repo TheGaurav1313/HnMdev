@@ -177,7 +177,10 @@ footer { padding: 24px var(--gut); background: var(--navy); color: #b9bccd; font
 .home-meal-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(30px, 7vw, 110px); margin-top: 24px; }
 .meal-intro-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: #666b7b; font-size: 12px; }
 .live-label { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 600; letter-spacing: .13em; }
-.live-label i { width: 7px; height: 7px; border-radius: 50%; background: #16956a; box-shadow: 0 0 0 4px #16956a20; }
+.live-label i {width: 7px; height: 7px; border-radius: 50%; background: #d69e36; box-shadow: none;}
+.live-label.is-live { color: #278653;}
+.live-label.is-live i { background: #278653; box-shadow: 0 0 0 4px #27865320;}
+.live-label.is-upcoming { color: #b47b25;}
 .meal-time { font-variant-numeric: tabular-nums; }
 .meal-intro h2 { margin-top: 36px; font-size: clamp(56px, 8vw, 112px); line-height: .9; letter-spacing: -.075em; font-weight: 500; }
 .meal-intro h2 span { color: #d99c2c; }
