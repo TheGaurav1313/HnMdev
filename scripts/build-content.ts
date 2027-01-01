@@ -27,6 +27,8 @@ const content: Content = {
   mealTimes: parseMealTimes(await tab("Meal times")),
   pocs: [],
   issuesResolved: null,
+  doctors: [],
+  wevolve: [],
 };
 mkdirSync("src/generated", { recursive: true });
 writeFileSync("src/generated/content.json", JSON.stringify(content, null, 1));
