@@ -1,0 +1,1277 @@
+{
+  "menus": [
+    {
+      "title": "Mess Menu for December 2026",
+      "from": "2026-12-01",
+      "to": "2027-01-03",
+      "always": {
+        "breakfast": [
+          "Cornflakes",
+          "Bread/Toast",
+          "Butter/Jam",
+          "Milk",
+          "Tea",
+          "Coffee"
+        ],
+        "lunch": [],
+        "snacks": [
+          "Tea",
+          "Coffee"
+        ],
+        "dinner": [
+          "Roasted Papad",
+          "Salad"
+        ]
+      },
+      "days": {
+        "monday": {
+          "breakfast": [
+            {
+              "name": "Poha",
+              "veg": true
+            },
+            {
+              "name": "Sev / Namkeen",
+              "veg": true
+            },
+            {
+              "name": "Boiled Eggs",
+              "veg": false
+            },
+            {
+              "name": "Masala Kala Chana Sprout",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Rajma",
+              "veg": true
+            },
+            {
+              "name": "Aloo Jeera",
+              "veg": true
+            },
+            {
+              "name": "Jeera Rice",
+              "veg": true
+            },
+            {
+              "name": "Dahi Bhalla",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Honey Chilli Potato",
+              "veg": true
+            },
+            {
+              "name": "Fresh Lime Juice",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Chilli Chicken",
+              "veg": false
+            },
+            {
+              "name": "Chilli Paneer",
+              "veg": true
+            },
+            {
+              "name": "Fried Rice",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Icecream",
+              "veg": true
+            }
+          ]
+        },
+        "tuesday": {
+          "breakfast": [
+            {
+              "name": "Aloo Pyaaz Paratha",
+              "veg": true
+            },
+            {
+              "name": "Curd",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "French Toast",
+              "veg": false
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Matar Kulche",
+              "veg": true
+            },
+            {
+              "name": "Crispy Corn",
+              "veg": true
+            },
+            {
+              "name": "Plain Rice",
+              "veg": true
+            },
+            {
+              "name": "Pudina Chaach",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Sabudana wada",
+              "veg": true
+            },
+            {
+              "name": "Curd",
+              "veg": true
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Soya Chunks Masala Dry",
+              "veg": true
+            },
+            {
+              "name": "Black Masoor Dal",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Veg Pulao",
+              "veg": true
+            },
+            {
+              "name": "Kheer",
+              "veg": true
+            }
+          ]
+        },
+        "wednesday": {
+          "breakfast": [
+            {
+              "name": "Moong Dal Chilla",
+              "veg": true
+            },
+            {
+              "name": "Peanut Garlic Chutney",
+              "veg": true
+            },
+            {
+              "name": "Curd",
+              "veg": true
+            },
+            {
+              "name": "Boiled Eggs",
+              "veg": false
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Kadhi Pakoda",
+              "veg": true
+            },
+            {
+              "name": "Mix Veg",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Jeera Rice",
+              "veg": true
+            },
+            {
+              "name": "Lassi",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Macaroni",
+              "veg": true
+            },
+            {
+              "name": "Glucon-D",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Butter Chicken/Mutton Roganjosh",
+              "veg": false
+            },
+            {
+              "name": "Shahi Paneer",
+              "veg": true
+            },
+            {
+              "name": "Matar Rice",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Arhar Dal",
+              "veg": true
+            },
+            {
+              "name": "Veg Raita",
+              "veg": true
+            },
+            {
+              "name": "Moong Dal Halwa",
+              "veg": true
+            }
+          ]
+        },
+        "thursday": {
+          "breakfast": [
+            {
+              "name": "Idli/Vada",
+              "veg": true
+            },
+            {
+              "name": "Sambhar",
+              "veg": true
+            },
+            {
+              "name": "Coconut Chutney",
+              "veg": true
+            },
+            {
+              "name": "Omlette",
+              "veg": false
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Chana Dal",
+              "veg": true
+            },
+            {
+              "name": "Veg Korma",
+              "veg": true
+            },
+            {
+              "name": "Garlic Paratha",
+              "veg": true
+            },
+            {
+              "name": "Onion Rice",
+              "veg": true
+            },
+            {
+              "name": "Boondi Raita",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Samosa",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "Sweet Chutney",
+              "veg": true
+            },
+            {
+              "name": "Curd",
+              "veg": true
+            },
+            {
+              "name": "Nimbu Paani",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Kashmiri Dum Aloo",
+              "veg": true
+            },
+            {
+              "name": "Lasuni Dal",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Plain Rice",
+              "veg": true
+            },
+            {
+              "name": "Ice Cream",
+              "veg": true
+            }
+          ]
+        },
+        "friday": {
+          "breakfast": [
+            {
+              "name": "Bedmi Poori",
+              "veg": true
+            },
+            {
+              "name": "Rasedar Aloo",
+              "veg": true
+            },
+            {
+              "name": "French Toast",
+              "veg": false
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Matar Paneer",
+              "veg": true
+            },
+            {
+              "name": "Dal Tadka",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Lemon Rice",
+              "veg": true
+            },
+            {
+              "name": "Pineapple Lassi",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Dahi Papdi Chaat",
+              "veg": true
+            },
+            {
+              "name": "Jal Zeera",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Chicken Biryani",
+              "veg": false
+            },
+            {
+              "name": "Veg Biryani",
+              "veg": true
+            },
+            {
+              "name": "Saalan",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Pyaaz Raita",
+              "veg": true
+            },
+            {
+              "name": "Gulab Jamun",
+              "veg": true
+            }
+          ]
+        },
+        "saturday": {
+          "breakfast": [
+            {
+              "name": "Aloo sandwich",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "Scrambled Eggs",
+              "veg": false
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Chole Bhature",
+              "veg": true
+            },
+            {
+              "name": "French Fries",
+              "veg": true
+            },
+            {
+              "name": "Lassi",
+              "veg": true
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Lobia Chaat",
+              "veg": true
+            },
+            {
+              "name": "Nimbu Paani",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Aloo Beans",
+              "veg": true
+            },
+            {
+              "name": "Dal Makhani",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Jeera Rice",
+              "veg": true
+            },
+            {
+              "name": "Lassi",
+              "veg": true
+            }
+          ]
+        },
+        "sunday": {
+          "breakfast": [
+            {
+              "name": "Masala Dosa",
+              "veg": true
+            },
+            {
+              "name": "Sambhar",
+              "veg": true
+            },
+            {
+              "name": "Aloo Masala",
+              "veg": true
+            },
+            {
+              "name": "Coconut Chutney",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Veg Kohlapuri",
+              "veg": true
+            },
+            {
+              "name": "Plain Rice",
+              "veg": true
+            },
+            {
+              "name": "Dal Fry",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            },
+            {
+              "name": "Masala Chaach",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Dal Kachori",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "Sweet Chutney",
+              "veg": true
+            },
+            {
+              "name": "Curd",
+              "veg": true
+            },
+            {
+              "name": "Tang",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Egg Curry",
+              "veg": false
+            },
+            {
+              "name": "Malai Kofta",
+              "veg": true
+            },
+            {
+              "name": "Panchrangi Dal",
+              "veg": true
+            },
+            {
+              "name": "Matar Rice",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Custard",
+              "veg": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Mess Menu for January 2027",
+      "from": "2027-01-04",
+      "to": "2027-01-31",
+      "always": {
+        "breakfast": [
+          "Cornflakes",
+          "Bread/Toast",
+          "Butter/Jam",
+          "Milk",
+          "Tea",
+          "Coffee"
+        ],
+        "lunch": [],
+        "snacks": [
+          "Tea",
+          "Coffee"
+        ],
+        "dinner": [
+          "Roasted Papad",
+          "Salad"
+        ]
+      },
+      "days": {
+        "monday": {
+          "breakfast": [
+            {
+              "name": "Aloo Pyaaz Stuffed Paratha",
+              "veg": true
+            },
+            {
+              "name": "Curd",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "Boiled Eggs",
+              "veg": false
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Gajar Matar Sabji",
+              "veg": true
+            },
+            {
+              "name": "Arhar Dal",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Plain Rice",
+              "veg": true
+            },
+            {
+              "name": "Boondi Raita",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Macaroni",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Mutton Roganjosh/Chicken Curry",
+              "veg": false
+            },
+            {
+              "name": "Palak Paneer",
+              "veg": true
+            },
+            {
+              "name": "Dal Fry",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Plain Rice",
+              "veg": true
+            },
+            {
+              "name": "Gajar Halwa",
+              "veg": true
+            }
+          ]
+        },
+        "tuesday": {
+          "breakfast": [
+            {
+              "name": "Idli/Vada",
+              "veg": true
+            },
+            {
+              "name": "Sambhar",
+              "veg": true
+            },
+            {
+              "name": "Coconut chutney",
+              "veg": true
+            },
+            {
+              "name": "French Toast",
+              "veg": false
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Matar Kulche",
+              "veg": true
+            },
+            {
+              "name": "Crispy Corn",
+              "veg": true
+            },
+            {
+              "name": "Plain Rice",
+              "veg": true
+            },
+            {
+              "name": "Pudina Chaach",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Honey Chilli Potato",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Methi Malai Matar",
+              "veg": true
+            },
+            {
+              "name": "Chana Dal",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Onion Rice",
+              "veg": true
+            },
+            {
+              "name": "Boondi Raita",
+              "veg": true
+            },
+            {
+              "name": "Tomato Soup",
+              "veg": true
+            }
+          ]
+        },
+        "wednesday": {
+          "breakfast": [
+            {
+              "name": "Dosa/Uttapam",
+              "veg": true
+            },
+            {
+              "name": "Sambhar",
+              "veg": true
+            },
+            {
+              "name": "Coconut Chutney",
+              "veg": true
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Rajma",
+              "veg": true
+            },
+            {
+              "name": "Jeera Aloo",
+              "veg": true
+            },
+            {
+              "name": "Jeera Rice",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Dahi Bhalle",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Dahi Papdi Chaat",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Chicken Biryani",
+              "veg": false
+            },
+            {
+              "name": "Veg Biryani",
+              "veg": true
+            },
+            {
+              "name": "Paneer Lababdar",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Veg Raita",
+              "veg": true
+            },
+            {
+              "name": "Gulab Jamun",
+              "veg": true
+            }
+          ]
+        },
+        "thursday": {
+          "breakfast": [
+            {
+              "name": "Namkeen Sevayi",
+              "veg": true
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Dum Aloo",
+              "veg": true
+            },
+            {
+              "name": "Dal Makhni",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Lemon Rice",
+              "veg": true
+            },
+            {
+              "name": "Lassi",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Pyaaz Kachori/Matar Kachori",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "Sweet Chutney",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Egg Curry",
+              "veg": false
+            },
+            {
+              "name": "Mix Veg",
+              "veg": true
+            },
+            {
+              "name": "Dal Tadka",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Kashmiri Pulao",
+              "veg": true
+            },
+            {
+              "name": "Cucumber Raita",
+              "veg": true
+            },
+            {
+              "name": "Manchow Soup",
+              "veg": true
+            }
+          ]
+        },
+        "friday": {
+          "breakfast": [
+            {
+              "name": "Aloo Sandwich",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "Egg Bhurji",
+              "veg": false
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Malai Kofta",
+              "veg": true
+            },
+            {
+              "name": "Moong Dal",
+              "veg": true
+            },
+            {
+              "name": "Onion Garlic Paratha",
+              "veg": true
+            },
+            {
+              "name": "Veg Pulao",
+              "veg": true
+            },
+            {
+              "name": "Pineapple Raita",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Samosa",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "Sweet Chutney",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Veg Manchurian",
+              "veg": true
+            },
+            {
+              "name": "Fried Rice/Noodles",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Dal Fry",
+              "veg": true
+            },
+            {
+              "name": "Sweet Corn Soup",
+              "veg": true
+            }
+          ]
+        },
+        "saturday": {
+          "breakfast": [
+            {
+              "name": "Poha",
+              "veg": true
+            },
+            {
+              "name": "Sev",
+              "veg": true
+            },
+            {
+              "name": "Omellete",
+              "veg": false
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Chole Bhature",
+              "veg": true
+            },
+            {
+              "name": "French Fries",
+              "veg": true
+            },
+            {
+              "name": "Plain Rice",
+              "veg": true
+            },
+            {
+              "name": "Lassi",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Pani Puri",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Sarson da Saag",
+              "veg": true
+            },
+            {
+              "name": "Makke Di Roti",
+              "veg": true
+            },
+            {
+              "name": "Khichdi",
+              "veg": true
+            },
+            {
+              "name": "Gud",
+              "veg": true
+            },
+            {
+              "name": "Ice cream",
+              "veg": true
+            }
+          ]
+        },
+        "sunday": {
+          "breakfast": [
+            {
+              "name": "Bedmi Poori",
+              "veg": true
+            },
+            {
+              "name": "Rasedar Aloo",
+              "veg": true
+            },
+            {
+              "name": "French Toast",
+              "veg": false
+            },
+            {
+              "name": "Fruits",
+              "veg": true
+            }
+          ],
+          "lunch": [
+            {
+              "name": "Kadhi Pakoda",
+              "veg": true
+            },
+            {
+              "name": "Black Chana Sabji",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Jeera Rice",
+              "veg": true
+            },
+            {
+              "name": "Chaach",
+              "veg": true
+            }
+          ],
+          "snacks": [
+            {
+              "name": "Bread Roll",
+              "veg": true
+            },
+            {
+              "name": "Green Chutney",
+              "veg": true
+            },
+            {
+              "name": "Sweet Chutney",
+              "veg": true
+            }
+          ],
+          "dinner": [
+            {
+              "name": "Butter Chicken",
+              "veg": false
+            },
+            {
+              "name": "Butter Paneer Masala",
+              "veg": true
+            },
+            {
+              "name": "Roti",
+              "veg": true
+            },
+            {
+              "name": "Jeera Rice",
+              "veg": true
+            },
+            {
+              "name": "Kheer",
+              "veg": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "shops": [
+    {
+      "name": "Nescafe",
+      "hours": {
+        "start": 480,
+        "end": 240
+      },
+      "phone": "",
+      "whatsapp": "",
+      "notes": ""
+    },
+    {
+      "name": "Sharma ji",
+      "hours": "always",
+      "phone": "",
+      "whatsapp": "",
+      "notes": ""
+    },
+    {
+      "name": "Jha ji",
+      "hours": {
+        "start": 1380,
+        "end": 240
+      },
+      "phone": "",
+      "whatsapp": "",
+      "notes": ""
+    },
+    {
+      "name": "Mom's Cube",
+      "hours": {
+        "start": 720,
+        "end": 180
+      },
+      "phone": "",
+      "whatsapp": "",
+      "notes": ""
+    }
+  ],
+  "contacts": [
+    {
+      "group": "Emergency",
+      "name": "",
+      "role": "Medical help",
+      "phone": "",
+      "whatsapp": "",
+      "pinned": true
+    },
+    {
+      "group": "Emergency",
+      "name": "",
+      "role": "Campus security",
+      "phone": "",
+      "whatsapp": "",
+      "pinned": true
+    },
+    {
+      "group": "Hostel",
+      "name": "",
+      "role": "Hostel office",
+      "phone": "",
+      "whatsapp": "",
+      "pinned": false
+    },
+    {
+      "group": "Hostel",
+      "name": "",
+      "role": "Warden",
+      "phone": "",
+      "whatsapp": "",
+      "pinned": false
+    },
+    {
+      "group": "Mess",
+      "name": "",
+      "role": "Mess manager",
+      "phone": "",
+      "whatsapp": "",
+      "pinned": false
+    },
+    {
+      "group": "HnM Committee",
+      "name": "",
+      "role": "Committee coordinator",
+      "phone": "",
+      "whatsapp": "",
+      "pinned": false
+    }
+  ],
+  "rules": [
+    {
+      "topic": "Entry and exit",
+      "text": "",
+      "updated": ""
+    },
+    {
+      "topic": "Guests and visitors",
+      "text": "",
+      "updated": ""
+    },
+    {
+      "topic": "Rooms and furniture",
+      "text": "",
+      "updated": ""
+    },
+    {
+      "topic": "Electrical appliances",
+      "text": "",
+      "updated": ""
+    },
+    {
+      "topic": "Mess and dining",
+      "text": "",
+      "updated": ""
+    },
+    {
+      "topic": "Quiet hours",
+      "text": "",
+      "updated": ""
+    }
+  ],
+  "mealTimes": {
+    "breakfast": {
+      "start": 480,
+      "end": 630
+    },
+    "lunch": {
+      "start": 780,
+      "end": 870
+    },
+    "snacks": {
+      "start": 1020,
+      "end": 1080
+    },
+    "dinner": {
+      "start": 1200,
+      "end": 1290
+    }
+  },
+  "pocs": [],
+  "issuesResolved": null
+}
