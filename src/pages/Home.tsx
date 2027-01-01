@@ -245,16 +245,18 @@ export function Home({
 
       <Install />
       <footer>
-        <div className="footer-credit">
-          <span>Developed by</span>
-          <a href="https://www.linkedin.com/in/chakrabortygaurav13/" target="_blank" rel="noopener noreferrer">
-            Gaurav Chakraborty
-          </a>
-          <span>&</span>
-          <a href="https://www.linkedin.com/in/shvmsachdeva/" target="_blank" rel="noopener noreferrer">
-            Shivam Sachdeva
-          </a>
-        </div>
+          <div className="footer-credit">
+            <span className="footer-credit-label">Developed by</span>
+            <div>
+              <a href="https://www.linkedin.com/in/chakrabortygaurav13/" target="_blank" rel="noopener noreferrer">
+                Gaurav Chakraborty
+              </a>
+              <span> & </span>
+              <a href="https://www.linkedin.com/in/shvmsachdeva/" target="_blank" rel="noopener noreferrer">
+                Shivam Sachdeva
+              </a>
+            </div>
+          </div>
         <div className="footer-org">HOSTEL & MESS COMMITTEE · MDI GURGAON</div>
       </footer>
     </>

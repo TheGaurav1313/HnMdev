@@ -223,6 +223,7 @@ footer { padding: 24px var(--gut); background: var(--navy); color: #b9bccd; text
 .footer-credit a { color: #e8b24d; text-decoration: none; font-weight: 600;}
 .footer-credit a:hover { text-decoration: underline;}
 .footer-org { margin-top: 12px; font-size: 10px; letter-spacing: 0.14em;}
+.footer-credit-label { display: block;}
 footer span { color: #e8b24d; }
 
 /* Embedded forms and hostel POC directory */
