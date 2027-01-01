@@ -231,3 +231,15 @@ footer span { color: #e8b24d; }
   .meal-dishes-panel { padding: 18px; }.meal-dishes-panel .dishes { grid-template-columns: 1fr; }.quick-grid { gap: 8px; }.quick-card { min-height: 228px; padding: 15px; }.quick-card h2 { font-size: 27px; }.quick-card p { font-size: 11px; }.quick-icon { margin-top: 22px; width: 38px; height: 38px; }.impact-strip { grid-template-columns: 1fr auto; gap: 8px 15px; }.impact-caption { grid-column: 2; text-align: right; }.google-form { min-height: 1100px; }
 }
 @media (prefers-reduced-motion: reduce) { .quick-card, .community-link > .icon { transition: none; } }
+
+
+/* Live menu loading and retry states */
+.menu-state { max-width: 620px; padding: 30px 0; }
+.menu-state h2 { font-size: 30px; margin-bottom: 10px; }
+.menu-state p { color: var(--soft); margin-top: 10px; }
+.menu-skeleton { height: 74px; margin-bottom: 12px; border-radius: 10px; background: linear-gradient(90deg, #e5e3de 25%, #f5f4f1 50%, #e5e3de 75%); background-size: 200% 100%; animation: menu-shimmer 1.4s infinite; }
+.menu-skeleton.short { width: 62%; height: 18px; border-radius: 5px; }
+@keyframes menu-shimmer { to { background-position: -200% 0; } }
+.retry-button { min-height: 44px; margin-top: 18px; padding: 8px 20px; border: 0; border-radius: 99px; background: var(--navy); color: #fff; font-weight: 500; }
+.home-menu-error .retry-button { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .menu-skeleton { animation: none; } }

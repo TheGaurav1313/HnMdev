@@ -4,7 +4,7 @@ import { campusClock, dayOf, formatDate, formatTime, mealStatus, menuFor, shiftD
 import { MEALS, cap, type Content } from "../lib/types";
 import { DishList, PageHead } from "../ui";
 
-export function MenuPage({ content, now, stale }: { content: Content; now: number; stale: boolean }) {
+export function MenuPage({ content, now, stale, loading, error, updatedAt, retry }: { content: Content; now: number; stale: boolean; loading: boolean; error: boolean; updatedAt: number | null; retry: () => void }) {
   const today = campusClock(now).date;
   const [picked, setPicked] = useState<string | null>(null);
   const [vegOnly, setVegOnly] = useStoredFlag("hnm-veg-only");
@@ -20,7 +20,8 @@ export function MenuPage({ content, now, stale }: { content: Content; now: numbe
         <label className="switch"><input type="checkbox" checked={vegOnly} onChange={(e) => setVegOnly(e.target.checked)} /><span />Veg only</label>
       </PageHead>
       <div className="page">
-      {stale && <p className="notice">Couldn't get the latest update, so this is the last saved copy.</p>}
+      {loading && !content.menus.length ? <div className="menu-state" role="status"><div className="menu-skeleton" /><div className="menu-skeleton short" /><p>Loading the latest mess menu…</p></div> : error && !content.menus.length ? <div className="menu-state" role="alert"><h2>Menu temporarily unavailable</h2><p>We couldn't load the menu from Google Sheets. Please try again.</p><button className="retry-button" onClick={retry}>Try again</button></div> : <>
+      {stale && <p className="notice">Couldn't get the latest update. Showing the last successfully loaded copy{updatedAt ? ` from ${new Date(updatedAt).toLocaleString("en-IN")}` : ""}.</p>}
       <div className="days" role="group" aria-label="Choose a day">
         {week.map((d) => (
           <button key={d} aria-pressed={d === date} onClick={() => setPicked(d)}>
@@ -47,6 +48,7 @@ export function MenuPage({ content, now, stale }: { content: Content; now: numbe
         <div className="empty"><h2>No menu for {formatDate(date)} yet</h2><p>It'll show here once the committee adds it.</p></div>
       )}
       </div>
+      </>}
     </>
   );
 }

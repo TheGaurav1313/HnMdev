@@ -18,7 +18,7 @@ const ROUTES = new Set([...NAV.map(([p]) => p), "/suggestions", "/feedback"]);
 const LABELS: Record<string, string> = { "/suggestions": "Menu suggestions", "/feedback": "Daily mess feedback" };
 
 function App() {
-  const { content, stale } = useContent();
+  const { content, loading, stale, error, updatedAt, retry } = useContent();
   const now = useNow();
   const [rawPath, go] = usePath();
   const clean = rawPath.replace(/\/+$/, "") || "/";
@@ -33,8 +33,8 @@ function App() {
         {NAV.map(([p, text, icon]) => <Link key={p} to={p} go={go} current={p === path}><Icon name={icon} />{text}</Link>)}
       </nav>
       <main>
-        {path === "/" && <Home content={content} now={now} go={go} />}
-        {path === "/menu" && <MenuPage content={content} now={now} stale={stale} />}
+        {path === "/" && <Home content={content} now={now} go={go} loading={loading} error={error} retry={retry} />}
+        {path === "/menu" && <MenuPage content={content} now={now} stale={stale} loading={loading} error={error} updatedAt={updatedAt} retry={retry} />}
         {path === "/order" && <OrderPage content={content} now={now} />}
         {path === "/contacts" && <ContactsPage content={content} />}
         {path === "/rules" && <RulesPage content={content} />}

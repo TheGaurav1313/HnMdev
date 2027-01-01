@@ -12,7 +12,7 @@ export const Link = ({ to, go, className, children, current }: { to: string; go:
     onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(to); }}>{children}</a>
 );
 
-export function Home({ content, now, go }: { content: Content; now: number; go: Go }) {
+export function Home({ content, now, go, loading, error, retry }: { content: Content; now: number; go: Go; loading: boolean; error: boolean; retry: () => void }) {
   const s = mealStatus(now, content.mealTimes, content.menus);
   const [picked, setPicked] = useState<MealKey | null>(null);
   const meal = picked ?? s.meal;
@@ -49,7 +49,7 @@ export function Home({ content, now, go }: { content: Content; now: number; go: 
           </div>
           <div className="meal-dishes-panel">
             <div className="dish-panel-heading"><span>{s.tomorrow ? "TOMORROW'S MENU" : "TODAY'S MENU"}</span><span>{formatDate(s.date, { day: "numeric", month: "short" })}</span></div>
-            {day ? <DishList dishes={day[meal]} /> : <p className="big-note">Menu for {formatDate(s.date)} hasn't been added yet.</p>}
+            {day ? <DishList dishes={day[meal]} /> : loading ? <p className="big-note">Loading the latest menu…</p> : error ? <div className="home-menu-error"><p className="big-note">Menu temporarily unavailable.</p><button className="retry-button" onClick={retry}>Try again</button></div> : <p className="big-note">Menu for {formatDate(s.date)} hasn't been added yet.</p>}
             {day && s.menu!.always[meal].length > 0 && <p className="always">Always available · {s.menu!.always[meal].join(" · ")}</p>}
             <Link to="/menu" go={go} className="text-link">Explore the full menu <Icon name="arrow" /></Link>
           </div>
