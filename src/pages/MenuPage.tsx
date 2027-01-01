@@ -27,7 +27,7 @@ export function MenuPage({
   const [vegOnly, setVegOnly] = useStoredFlag("hnm-veg-only");
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  const week = Array.from({ length: 7 }, (_, i) => shiftDate(today, i - 1));
+  const week = Array.from({ length: 7 }, (_, i) => shiftDate(today, i));
   const date = picked && week.includes(picked) ? picked : today;
   const menu = menuFor(content.menus, date);
   const day = menu?.days[dayOf(date)];
