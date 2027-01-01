@@ -218,7 +218,11 @@ footer { padding: 24px var(--gut); background: var(--navy); color: #b9bccd; font
 .impact-strip { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 26px; padding: 26px var(--gut); background: #e8b24d; color: #171b30; }
 .impact-strip .section-overline { color: #55421d; }.impact-strip p { margin-top: 5px; font-size: 13px; }.impact-number { font-size: clamp(42px, 6vw, 72px); line-height: 1; letter-spacing: -.07em; font-weight: 500; font-variant-numeric: tabular-nums; }.impact-number sup { font-size: .35em; vertical-align: top; margin-left: 3px; }.impact-caption { align-self: end; padding-bottom: 7px; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
 .home-order-preview { display: none; }
-footer { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 24px var(--gut); font-size: 10px; letter-spacing: .14em; }
+footer { padding: 24px var(--gut); background: var(--navy); color: #b9bccd; text-align: center;}
+.footer-credit { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; font-size: 12px; letter-spacing: normal;}
+.footer-credit a { color: #e8b24d; text-decoration: none; font-weight: 600;}
+.footer-credit a:hover { text-decoration: underline;}
+.footer-org { margin-top: 12px; font-size: 10px; letter-spacing: 0.14em;}
 footer span { color: #e8b24d; }
 
 /* Embedded forms and hostel POC directory */
